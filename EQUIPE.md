@@ -2,7 +2,7 @@
 
 ## 1. Présentation de l'équipe
 
-Notre projet VR-07 « La salle de répétition d'un groupe de musique » est réalisé par une équipe de deux étudiantes.
+Notre projet VR-07 « La salle de répétition pour groupe de musique » est réalisé par une équipe de deux étudiantes.
 
 | Membre | Responsabilité principale |
 |---|---|
