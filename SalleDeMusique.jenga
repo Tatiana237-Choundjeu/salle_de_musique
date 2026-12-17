@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Workspace Jenga de la salle VR avec le kit R3D."""
+
+import os
+from pathlib import Path
+
+from Jenga import *
+_WORKSPACE_ROOT = Path(os.path.abspath(__file__)).parent if "__file__" in dir() else Path.cwd()
+_ENGINE_ROOT = Path(
+    os.environ.get("NKENTSEU_ROOT", str(_WORKSPACE_ROOT.parent.parent / "Nkentseu"))
+).resolve()
+_KIT_ROOT = Path(
+    os.environ.get(
+        "NKENTSEU_R3D_KIT",
+        str(_ENGINE_ROOT / "Build" / "Kit" / "R3D-1.1.0" / "R3D"),
+    )
+).resolve()
+_LLVM_MINGW_BIN = Path(
+    os.environ.get(
+        "LLVM_MINGW_BIN",
+        str(_ENGINE_ROOT / "Build" / "Toolchains" / "llvm-mingw" / "bin"),
+    )
+).resolve()
+if not (_KIT_ROOT / "R3D.jenga").is_file():
+    raise FileNotFoundError(
+        f"Kit R3D 1.1.0 introuvable dans {_KIT_ROOT}. "
+        "Définir NKENTSEU_R3D_KIT vers le dossier qui contient R3D.jenga."
+    )
+_VULKAN_HEADERS = _ENGINE_ROOT / "Externals" / "Libs" / "Vulkan-Headers-1.4.350" / "include"
+if not (_LLVM_MINGW_BIN / "clang++.exe").is_file():
+    raise FileNotFoundError(
+        f"LLVM-MinGW introuvable dans {_LLVM_MINGW_BIN}. "
+        "Installer LLVM-MinGW 18.1.8 ou définir LLVM_MINGW_BIN vers son dossier bin."
+    )
+os.environ["LLVM_MINGW_BIN"] = str(_LLVM_MINGW_BIN)
+
+useconfig((_KIT_ROOT / "R3D.jenga").as_posix())
+
+with workspace("SalleDeMusique", location="."):
+    configurations(["Debug", "Release"])
+    startproject("SalleDeMusique")
+
+    with toolchain("llvm-mingw", "clang"):
+        settarget("Windows", "x86_64", "mingw")
+        ccompiler(str(_LLVM_MINGW_BIN / "clang.exe"))
+        cppcompiler(str(_LLVM_MINGW_BIN / "clang++.exe"))
+        linker(str(_LLVM_MINGW_BIN / "clang++.exe"))
+        archiver(str(_LLVM_MINGW_BIN / "llvm-ar.exe"))
+
+    with project("SalleDeMusique"):
+        windowedapp()
+        language("C++")
+        cppdialect("C++17")
+        location(".")
+        files(["src/piece/**.cpp"])
+        usetoolchain("llvm-mingw")
+        user3d(extra_includes=[str(_VULKAN_HEADERS)])
+        defines(["NK_RHI_VK_ENABLED"])
+
+        objdir("%{wks.location}/Build/Obj/%{cfg.buildcfg}-%{cfg.system}/%{prj.name}")
+        targetdir("%{wks.location}/Build/Bin/%{cfg.buildcfg}-%{cfg.system}/%{prj.name}")
+
+        apppublisher("Salle de musique")
+        appversion("0.1.0")

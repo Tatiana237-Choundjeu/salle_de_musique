@@ -30,6 +30,14 @@ Les dimensions du Heaven Hall sont les suivantes :
 | Hauteur d'une fenêtre type | 1,20 m |
 | Hauteur d'allège | 1 m |
 
+La scène reprend ces dimensions à l'échelle 1:1 : sol de 15 x 10 m, plafond
+à 4 m, estrade de 6 x 3 m surélevée de 0,60 m, porte de 1,60 x 2,20 m et
+fenêtres de 1,50 x 1,20 m dont l'allège est à 1 m. La porte est placée au
+centre d'un petit côté et l'estrade près du petit côté opposé. La documentation
+ne précisant ni le nombre ni la position des fenêtres, la scène montre une
+fenêtre type centrée sur chacun des deux longs murs ; ces positions sont
+indicatives et pourront être ajustées avec un relevé plus précis.
+
 ## 4. Documentation photographique
 
 Voici les différents photos du heaven Hall

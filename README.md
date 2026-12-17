@@ -53,6 +53,7 @@ salle_de_musique/
 ├── README.md
 ├── EQUIPE.md
 ├── MESURES.md
+├── SalleDeMusique.jenga
 │
 ├── journal/
 │   ├── <matricule_1>.md
@@ -63,6 +64,7 @@ salle_de_musique/
 │
 └── src/
     └── piece/
+        └── main.cpp
 ```
 
 - `README.md` : présentation générale du projet.
@@ -72,7 +74,40 @@ salle_de_musique/
 - `docs/PIECE.md` : présentation de la salle réelle et documentation de ses dimensions.
 - `src/piece/` : fichiers sources de la reconstruction de la salle virtuelle.
 
-## 7. État d'avancement
+## 7. Construire et lancer
+
+Le projet utilise **Nkentseu R3D 1.1.0** (NKXR, NKRenderer, NKRHI et NKAudio)
+et Jenga 2.12.0 ou plus récent (ou NKCode 1.7.2+). Le kit n'est pas copié dans
+ce dépôt.
+
+Le kit R3D Windows fourni a été compilé avec **Clang 18 et libc++**. Il faut
+donc utiliser LLVM-MinGW 18.1.8 ; le Clang MSYS2 `ucrt64` lie `libstdc++` et
+n'est pas compatible. Le projet sélectionne automatiquement `llvm-mingw` si
+le compilateur se trouve dans `E:\Nkentseu\Build\Toolchains\llvm-mingw\bin`.
+Pour une autre installation, définir `LLVM_MINGW_BIN` vers son dossier `bin`
+avant de lancer Jenga.
+
+Télécharger le kit Windows
+[`R3D-1.1.0-windows-x86_64-clang18-libcxx-statique.zip`](https://github.com/Rihen-Universe/Nkentseu-Kits/releases/download/r3d-v1.1.0/R3D-1.1.0-windows-x86_64-clang18-libcxx-statique.zip)
+et extraire l'archive dans `E:\Nkentseu\Build\Kit\R3D-1.1.0`. Le dossier
+`R3D` de l'archive doit alors se trouver à `E:\Nkentseu\Build\Kit\R3D-1.1.0\R3D`.
+Depuis la racine du dépôt, lancer :
+
+```powershell
+jenga build
+jenga run
+```
+
+Le projet cherche par défaut le kit à `E:\Nkentseu\Build\Kit\R3D-1.1.0\R3D`.
+Pour un autre emplacement, définir `NKENTSEU_R3D_KIT` vers le dossier contenant
+`R3D.jenga` avant d'exécuter Jenga. `jenga run --build` permet de construire
+puis lancer en une commande.
+
+Le point d'entrée reprend la boucle XR stéréo du projet d'exemple NKXRDemo et
+affiche une première salle avec son estrade et ses enceintes. Les contrôles
+d'instruments, l'audio spatialisé et la sauvegarde restent à développer.
+
+## 8. État d'avancement
 
 Le projet est en cours de réalisation.
 
@@ -84,7 +119,7 @@ Les premières étapes portent sur :
 
 Les fonctionnalités de placement des instruments et de spatialisation audio seront développées progressivement.
 
-## 8. Documentation
+## 9. Documentation
 
 Pour plus de détails, consulter :
 - [`docs/PIECE.md`](docs/PIECE.md) : description de la salle choisie.
